@@ -1,5 +1,5 @@
-name: l1
-description: Load + Water Shedding Detector - Pretoria Edition
+name: city_watch
+description: City Watch - Water and Load Shedding Pretoria
 publish_to: 'none'
 version: 1.0.0+1
 
