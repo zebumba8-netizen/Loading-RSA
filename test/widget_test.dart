@@ -1,13 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:l1/main.dart';
+import 'package:city_watch/main.dart';
 
 void main() {
-  testWidgets('Load + Water Detector shows both buttons',
+  testWidgets('City Watch dashboard shows saved places',
       (WidgetTester tester) async {
     await tester.pumpWidget(const MyApp());
+    await tester.pumpAndSettle();
 
-    expect(find.text('⚡ CHECK MY POWER'), findsOneWidget);
-    expect(find.text('💧 CHECK MY WATER'), findsOneWidget);
-    expect(find.text('Pretoria Edition - Built with AI'), findsOneWidget);
+    expect(find.text('MY PLACES - DASHBOARD'), findsOneWidget);
+    expect(find.textContaining('Hatfield'), findsAtLeastNWidgets(1));
+    expect(find.text('ADD A PLACE'), findsOneWidget);
+    expect(find.text('+ ADD'), findsOneWidget);
   });
 }
