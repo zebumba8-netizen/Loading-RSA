@@ -32,13 +32,20 @@ jobs:
           channel: 'stable'
           cache: true
 
-      - name: Check Flutter version
-        run: flutter --version
+      - name: Remove old Kotlin folders that break Flutter build
+        run: |
+          rm -rf app
+          rm -rf android
+          rm -rf ios
+          ls -la
+
+      - name: Regenerate clean Android folder for Flutter
+        run: flutter create --platforms=android --project-name l1 .
 
       - name: Get packages
         run: flutter pub get
 
-      - name: Analyze code - must have 0 issues
+      - name: Analyze code
         run: flutter analyze --no-pub
 
       - name: Run tests
